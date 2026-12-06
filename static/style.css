@@ -124,3 +124,4 @@ tr.sub td{background:#0c0a11!important;padding:0!important;border-bottom:1px sol
 .sub-in tr.out td{color:var(--fg3)}.sub-in tr.out td.t{color:var(--fg2)}
 .sub-note{color:var(--fg3);font-size:12px;margin:10px 0 0;font-family:var(--mono)}
 .flag.cut{color:var(--hot);border-color:rgba(255,77,109,.5)}
+#board .sub-in td:first-child,#board .sub-in th:first-child{text-align:left}
