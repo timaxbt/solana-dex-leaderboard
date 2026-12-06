@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana DEX Leaderboard · who really has the volume</title>
+<meta name="description" content="Solana DEXes ranked by 24h and 1h volume, liquidity, transactions and buy share across their top pools, with and without a liquidity floor. Data from the CoinGecko onchain API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%224%22 y=%2216%22 width=%226%22 height=%2212%22 fill=%22%2338d9f5%22/%3E%3Crect x=%2213%22 y=%229%22 width=%226%22 height=%2219%22 fill=%22%23a78bfa%22/%3E%3Crect x=%2222%22 y=%224%22 width=%226%22 height=%2224%22 fill=%22%23ff4d6d%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="bars3" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>SOLANA <b>DEX</b> LEADERBOARD</h1>
+      <p class="tag">Volume, liquidity and flow across each DEX's top pools</p>
+    </div>
+  </div>
+  <div class="top-r">
+    <div class="asof"><span class="dot"></span><span id="asof">loading snapshot…</span></div>
+    <a class="cg" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" title="Data by CoinGecko API"><img src="/static/brand/coingecko-api-lockup-dark.svg" alt="CoinGecko API"></a>
+  </div>
+</header>
+<main>
+  <section class="controls">
+    <div class="ctl">
+      <label>Liquidity floor</label>
+      <div class="seg" id="floor"></div>
+    </div>
+    <div class="ctl grow note" id="floor-note"></div>
+  </section>
+  <section class="kpis" id="kpis">
+    <div class="kpi skel"></div><div class="kpi skel"></div><div class="kpi skel"></div><div class="kpi skel"></div><div class="kpi skel"></div>
+  </section>
+  <section class="panel" id="board-panel">
+    <div class="panel-h">
+      <div><h2>DEX leaderboard</h2><p class="sub" id="board-sub">Click a DEX to open its top pools. Click a column to sort.</p></div>
+      <div class="legend"><span class="lg pos"></span>counted volume<span class="lg neg"></span>left out by the floor</div>
+    </div>
+    <div class="table-wrap"><table id="board"><thead></thead><tbody><tr><td class="loading" colspan="10"><div class="spinner"></div>Building the snapshot from CoinGecko: about 80 calls, takes a few seconds cold…</td></tr></tbody></table></div>
+  </section>
+  <section class="panel method">
+    <h2>How it is built</h2>
+    <p>For every DEX in <code>/onchain/networks/solana/dexes</code>, the app reads its top 40 pools by 24h volume from <code>/dexes/{dex}/pools</code> and sums them. DEXes with more than 40 active pools are therefore a floor, not a total.</p>
+    <p>The floor drops pools whose reserve is below the chosen level, and any pool reporting more than $100M of reserve (checked by hand: lookalike pairs and unpriced tokens). "Reported" is the sum with no floor. Buy share is buys ÷ (buys + sells) by transaction count. Descriptive only, not advice.</p>
+  </section>
+</main>
+<footer><div class="credit"><span>Data by</span><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener"><img src="/static/brand/coingecko-api-lockup-dark.svg" alt="CoinGecko API"></a></div><div class="muted" id="foot-meta"></div></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

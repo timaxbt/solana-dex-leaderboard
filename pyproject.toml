@@ -1,0 +1,15 @@
+[project]
+name = "solana-dex-leaderboard"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "Solana DEXes ranked by volume, liquidity and flow across their top pools, with and without a liquidity floor, from the CoinGecko onchain API."
+dependencies = [
+  "fastapi==0.140.13",
+  "uvicorn>=0.30",
+  "httpx>=0.27",
+]
+
+# Official Vercel FastAPI entrypoint (https://vercel.com/docs/functions/runtimes/python).
+# Locally: uvicorn app.main:app
+[tool.vercel]
+entrypoint = "app.main:app"
